@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUTE — ankieta / survey / enquête / Umfrage</title>
+<style>
+:root{color-scheme:light;--bg:#f1f0eb;--surf:#fff;--bd:#e3e1d9;--tx:#202020;--tx2:#7a7a74;--bl:#202020;--ac:#e1261c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;font-size:15px}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 80px}
+.langs{display:flex;gap:6px;justify-content:flex-end;margin-bottom:14px}
+.langs button{font:inherit;font-size:13px;border:1px solid var(--bd);background:var(--surf);color:var(--tx2);padding:6px 12px;border-radius:2px;cursor:pointer}
+.langs button.on{background:var(--bl);color:#fff;border-color:var(--bl)}
+.hero{position:relative;color:#202020}
+.hero-img{display:block;margin:0 34px;background:#d1d2cf;line-height:0;border-radius:4px;overflow:hidden}
+.hero-img img{width:100%;height:auto;display:block}
+.hero-txt{position:relative;z-index:1;margin:-96px 0 0;padding:28px 32px 30px;background:rgba(241,240,235,.80);backdrop-filter:blur(10px) saturate(1.05);-webkit-backdrop-filter:blur(10px) saturate(1.05);border:1px solid rgba(255,255,255,.55);border-radius:4px;box-shadow:0 16px 38px -16px rgba(32,32,32,.42)}
+@media(max-width:480px){.hero-img{margin:0 14px}.hero-txt{margin:-56px 0 0;padding:22px 20px 24px}}
+.hero .brand{font-size:15px;letter-spacing:.32em;text-transform:uppercase;font-weight:700;color:#202020}
+.hero .kicker{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#6f6f6a;margin-top:18px;padding-left:13px;border-left:3px solid var(--ac)}
+.hero h1{font-size:27px;line-height:1.22;margin:12px 0 13px;font-weight:700;letter-spacing:-.01em;color:#202020}
+.hero .lead{font-size:15.5px;font-weight:500;color:#3a3a37;margin-bottom:10px}
+.hero p.desc{font-size:14px;color:#6f6f6a;line-height:1.64}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.chip{background:#fff;border:1px solid #e3e1d9;padding:6px 13px;border-radius:2px;font-size:12px;font-weight:500;letter-spacing:.02em;display:flex;align-items:center;gap:6px;color:#3a3a37}
+.meta{font-size:12.5px;color:var(--tx2);margin:14px 2px 4px}
+.card{background:var(--surf);border:1px solid var(--bd);border-radius:3px;padding:16px 18px;margin:12px 0}
+.sec{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--tx);font-weight:700;margin:26px 2px 2px;padding-left:11px;border-left:3px solid var(--ac)}
+.q{font-weight:600;margin-bottom:8px}
+.q .n{color:var(--bl)}
+input[type=text],textarea{width:100%;border:1px solid var(--bd);border-radius:3px;padding:9px 11px;font:inherit;font-size:14px;background:var(--surf)}
+textarea{min-height:70px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid rgba(225,38,28,.25);border-color:var(--ac)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--bd);border-radius:3px;padding:7px 12px;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:7px;background:#faf9f5}
+.opt:hover{border-color:var(--ac)}
+.opt input{accent-color:var(--ac)}
+.lk{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lk label{border:1px solid var(--bd);border-radius:3px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#faf9f5;font-weight:600}
+.lk input{display:none}
+.lk input:checked+span{}
+.lk label:has(input:checked){background:var(--ac);color:#fff;border-color:var(--ac)}
+.lkends{font-size:11.5px;color:var(--tx2);display:flex;justify-content:space-between;margin-top:3px}
+.submit{margin-top:22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.submit button{font:inherit;font-size:14px;font-weight:600;letter-spacing:.03em;border:none;background:var(--ac);color:#fff;padding:13px 26px;border-radius:2px;cursor:pointer;text-transform:uppercase}
+.submit button:hover{background:#c41d14}
+.submit button.ghost{background:var(--surf);color:var(--tx);border:1px solid var(--bd);font-weight:500;text-transform:none;letter-spacing:0}
+#msg{margin-top:14px;font-size:14px}
+.ok{color:var(--ac);font-weight:600}
+.err{color:#b23b2a}
+.foot{margin-top:24px;font-size:11.5px;color:var(--tx2);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="langs">
+    <button data-l="pl" class="on" onclick="setL('pl')">PL</button>
+    <button data-l="en" onclick="setL('en')">EN</button>
+    <button data-l="fr" onclick="setL('fr')">FR</button>
+    <button data-l="de" onclick="setL('de')">DE</button>
+  </div>
+  <div class="hero">
+    <div class="hero-img">
+      <img src="mute-hero.png" alt="MUTE Modular" loading="lazy" onerror="this.parentNode.style.display='none'">
+    </div>
+    <div class="hero-txt">
+      <div class="brand">MUTE</div>
+      <div class="kicker" id="hkick"></div>
+      <h1 id="htitle"></h1>
+      <p class="lead" id="hlead"></p>
+      <p class="desc" id="hintro"></p>
+      <div class="chips">
+        <span class="chip" id="chip1"></span>
+        <span class="chip" id="chip2"></span>
+        <span class="chip" id="chip3"></span>
+      </div>
+    </div>
+  </div>
+  <div class="meta" id="hmeta"></div>
+  <form id="f" onsubmit="return submitForm(event)"></form>
+  <div class="submit">
+    <button type="submit" form="f" id="btnSend"></button>
+    <button type="button" class="ghost" id="btnDl" onclick="downloadJSON()"></button>
+  </div>
+  <div id="msg"></div>
+  <div class="foot">MUTE · <span id="fprivacy"></span></div>
+</div>
+
+<script>
+/* === KONFIGURACJA: Twój backend Gmail (modulo-ai-backend). POTWIERDŹ oba poniżej. === */
+const BACKEND_URL = "https://mate-ankieta-backend.vercel.app"; // backend ankiety MUTE na Vercelu
+const RECIPIENT   = "ankakrzeczkowska@gmail.com";           // adres, na który mają spływać odpowiedzi
+
+const T = {
+ kick:{pl:"Badanie wśród partnerów i dystrybutorów MUTE",en:"A study among MUTE partners and distributors",fr:"Étude auprès des partenaires et distributeurs MUTE",de:"Studie unter MUTE-Partnern und -Distributoren"},
+ title:{pl:"Pomóż nam zaprojektować kolejne narzędzie MUTE",en:"Help us design the next MUTE tool",fr:"Aidez-nous à concevoir le prochain outil MUTE",de:"Helfen Sie uns, das nächste MUTE-Werkzeug zu gestalten"},
+ lead:{pl:"Kilka pytań o Twoją codzienną pracę: konfigurację, ofertę i zgodność z normami.",en:"A few questions about your everyday work: configuration, quoting and compliance.",fr:"Quelques questions sur votre travail quotidien : configuration, offres et conformité.",de:"Ein paar Fragen zu Ihrer täglichen Arbeit: Konfiguration, Angebote und Konformität."},
+ intro:{
+  pl:"Pracujemy nad narzędziem, które z konfiguracji produktu MUTE automatycznie tworzy kompletny model BIM/IFC, sprawdza zgodność z normami danego kraju i przewiduje parametry takie jak akustyka, jakość powietrza i komfort, bez budowania prototypu. Dla Ciebie to krótsza droga od zapytania klienta do gotowej oferty, mniej poprawek i pewność, że to, co sprzedajesz, spełnia lokalne wymagania. Twoje odpowiedzi pomogą nam ustalić, co w takim narzędziu jest naprawdę potrzebne.",
+  en:"We are working on a tool that turns a MUTE configuration into a complete BIM/IFC model automatically, checks compliance with the relevant country's standards, and predicts figures such as acoustics, air quality and comfort, without building a prototype. For you that means a shorter path from a client enquiry to a finished quote, fewer revisions, and confidence that what you sell meets local requirements. Your answers will help us decide what such a tool really needs.",
+  fr:"Nous travaillons sur un outil qui transforme une configuration MUTE en un modèle BIM/IFC complet de façon automatique, vérifie la conformité aux normes du pays concerné et prédit des paramètres comme l'acoustique, la qualité de l'air et le confort, sans prototype. Pour vous, cela signifie un chemin plus court entre la demande d'un client et une offre finalisée, moins de retouches et la certitude que ce que vous vendez respecte les exigences locales. Vos réponses nous aideront à décider ce dont un tel outil a vraiment besoin.",
+  de:"Wir arbeiten an einem Werkzeug, das aus einer MUTE-Konfiguration automatisch ein vollständiges BIM/IFC-Modell erzeugt, die Konformität mit den Normen des jeweiligen Landes prüft und Kennwerte wie Akustik, Luftqualität und Komfort vorhersagt, ohne einen Prototyp zu bauen. Für Sie bedeutet das einen kürzeren Weg von der Kundenanfrage zum fertigen Angebot, weniger Korrekturen und die Sicherheit, dass das Verkaufte die lokalen Anforderungen erfüllt. Ihre Antworten helfen uns zu entscheiden, was ein solches Werkzeug wirklich braucht."},
+ chipTime:{pl:"ok. 10 minut",en:"about 10 minutes",fr:"environ 10 minutes",de:"ca. 10 Minuten"},
+ chipConf:{pl:"Odpowiedzi poufne",en:"Responses confidential",fr:"Réponses confidentielles",de:"Antworten vertraulich"},
+ chipEarly:{pl:"Wczesny dostęp do efektów",en:"Early access to the results",fr:"Accès anticipé aux résultats",de:"Früher Zugang zu den Ergebnissen"},
+ meta:{pl:"Pytamy Ciebie, bo znasz swoich klientów i wymagania swojego rynku. Odpowiedzi posłużą wyłącznie do rozwoju narzędzia. Na końcu możesz dobrowolnie zostawić kontakt, jeśli chcesz zobaczyć efekty jako pierwszy.",en:"We are asking you because you know your clients and your market's requirements. Your answers will be used only to develop the tool. At the end you may optionally leave your contact if you'd like to be among the first to see the results.",fr:"Nous vous interrogeons parce que vous connaissez vos clients et les exigences de votre marché. Vos réponses serviront uniquement au développement de l'outil. À la fin, vous pouvez laisser vos coordonnées si vous le souhaitez.",de:"Wir fragen Sie, weil Sie Ihre Kunden und die Anforderungen Ihres Marktes kennen. Ihre Antworten dienen ausschließlich der Entwicklung des Werkzeugs. Am Ende können Sie freiwillig Ihre Kontaktdaten hinterlassen."},
+ send:{pl:"Wyślij odpowiedzi",en:"Submit",fr:"Envoyer",de:"Absenden"},
+ dl:{pl:"Pobierz odpowiedzi (plik)",en:"Download answers (file)",fr:"Télécharger les réponses",de:"Antworten herunterladen"},
+ okmsg:{pl:"Dziękujemy! Odpowiedzi zostały wysłane.",en:"Thank you! Your answers were sent.",fr:"Merci ! Vos réponses ont été envoyées.",de:"Danke! Ihre Antworten wurden gesendet."},
+ dlmsg:{pl:"Odpowiedzi zapisane do pliku — odeślij go nam mailem.",en:"Answers saved to a file — please email it to us.",fr:"Réponses enregistrées dans un fichier — envoyez-le-nous par e-mail.",de:"Antworten als Datei gespeichert — bitte per E-Mail senden."},
+ privacy:{pl:"Odpowiedzi anonimowe, kontakt dobrowolny.",en:"Responses anonymous, contact optional.",fr:"Réponses anonymes, contact facultatif.",de:"Antworten anonym, Kontakt freiwillig."},
+ secA:{pl:"A. Profil",en:"A. Profile",fr:"A. Profil",de:"A. Profil"},
+ secB:{pl:"B. Proces dziś",en:"B. Today's process",fr:"B. Processus actuel",de:"B. Heutiger Prozess"},
+ secC:{pl:"C. Potrzeby (1–5)",en:"C. Needs (1–5)",fr:"C. Besoins (1–5)",de:"C. Bedürfnisse (1–5)"},
+ secD:{pl:"D. Wiarygodność i zaufanie",en:"D. Credibility & trust",fr:"D. Crédibilité et confiance",de:"D. Glaubwürdigkeit & Vertrauen"},
+ secE:{pl:"E. Normy różnych krajów",en:"E. Multi-jurisdiction",fr:"E. Multi-juridiction",de:"E. Mehrere Rechtsräume"},
+ secF:{pl:"F. Środowisko i cyrkularność",en:"F. Environment & circularity",fr:"F. Environnement & circularité",de:"F. Umwelt & Kreislauf"},
+ secG:{pl:"G. Zainteresowanie i gotowość",en:"G. Interest & readiness",fr:"G. Intérêt & disposition",de:"G. Interesse & Bereitschaft"},
+ secH:{pl:"H. Otwarte + kontakt",en:"H. Open + contact",fr:"H. Ouvert + contact",de:"H. Offen + Kontakt"},
+ lkLow:{pl:"nieważne",en:"not important",fr:"pas important",de:"unwichtig"},
+ lkHigh:{pl:"kluczowe",en:"crucial",fr:"crucial",de:"entscheidend"}
+};
+const O = {
+ yn:{pl:["Tak","Nie"],en:["Yes","No"],fr:["Oui","Non"],de:["Ja","Nein"]},
+ ynm:{pl:["Tak","Może","Nie"],en:["Yes","Maybe","No"],fr:["Oui","Peut-être","Non"],de:["Ja","Vielleicht","Nein"]},
+ tools:{pl:["Revit","pCon (EasternGraphics)","Inne","Żadne"],en:["Revit","pCon (EasternGraphics)","Other","None"],fr:["Revit","pCon (EasternGraphics)","Autre","Aucun"],de:["Revit","pCon (EasternGraphics)","Andere","Keine"]},
+ freq:{pl:["Codziennie","Co tydzień","Co miesiąc","Rzadziej"],en:["Daily","Weekly","Monthly","Less"],fr:["Quotidien","Hebdo","Mensuel","Moins"],de:["Täglich","Wöchentlich","Monatlich","Seltener"]},
+ time:{pl:["<1h","Kilka h","1 dzień","Dłużej"],en:["<1h","A few h","1 day","Longer"],fr:["<1h","Qq h","1 jour","Plus"],de:["<1h","Einige h","1 Tag","Länger"]},
+ trust:{pl:["Audytowalność","Wyjaśnialność","Certyfikat jednostki","Walidacja pomiarem","Inne"],en:["Auditability","Explainability","Certifying body","Measurement validation","Other"],fr:["Auditabilité","Explicabilité","Organisme certificateur","Validation par mesure","Autre"],de:["Nachvollziehbarkeit","Erklärbarkeit","Zertifizierungsstelle","Validierung durch Messung","Andere"]},
+ pay:{pl:["Narzędzie/konfigurator","Raport zgodności","Usługa rekonfiguracji","Inne"],en:["Tool/configurator","Compliance report","Reconfiguration service","Other"],fr:["Outil/configurateur","Rapport de conformité","Service de reconfiguration","Autre"],de:["Tool/Konfigurator","Konformitätsbericht","Rekonfigurationsservice","Andere"]}
+};
+const Q = [
+ {s:"A",t:"text",id:"q1",l:{pl:"Rola / stanowisko",en:"Role / position",fr:"Rôle / fonction",de:"Rolle / Position"}},
+ {s:"A",t:"text",id:"q2",l:{pl:"Rynek / kraj działania",en:"Market / country",fr:"Marché / pays",de:"Markt / Land"}},
+ {s:"A",t:"radio",o:"tools",id:"q3",l:{pl:"Z jakich narzędzi korzystasz?",en:"Which tools do you use?",fr:"Quels outils utilisez-vous ?",de:"Welche Tools nutzen Sie?"}},
+ {s:"A",t:"radio",o:"freq",id:"q4",l:{pl:"Jak często konfigurujesz/specyfikujesz produkty modułowe/akustyczne?",en:"How often do you configure/specify modular/acoustic products?",fr:"À quelle fréquence configurez/spécifiez-vous des produits modulaires/acoustiques ?",de:"Wie oft konfigurieren/spezifizieren Sie modulare/akustische Produkte?"}},
+ {s:"B",t:"textarea",id:"q5",l:{pl:"Co jest dziś najtrudniejsze przy doborze/konfiguracji takiego produktu?",en:"What is hardest today when selecting/configuring such a product?",fr:"Qu'est-ce qui est le plus difficile aujourd'hui pour choisir/configurer un tel produit ?",de:"Was ist heute am schwierigsten bei Auswahl/Konfiguration eines solchen Produkts?"}},
+ {s:"B",t:"radio",o:"time",id:"q6",l:{pl:"Ile czasu zajmuje przygotowanie oferty/specyfikacji?",en:"How long does preparing an offer/specification take?",fr:"Combien de temps prend la préparation d'une offre/spécification ?",de:"Wie lange dauert die Erstellung eines Angebots/einer Spezifikation?"}},
+ {s:"B",t:"textarea",id:"q7",l:{pl:"Jak dziś sprawdzasz zgodność z normami (akustyka, pożar, dostępność)?",en:"How do you check compliance with standards (acoustics, fire, accessibility) today?",fr:"Comment vérifiez-vous aujourd'hui la conformité aux normes (acoustique, incendie, accessibilité) ?",de:"Wie prüfen Sie heute die Normkonformität (Akustik, Brandschutz, Barrierefreiheit)?"}},
+ {s:"B",t:"radio",o:"yn",id:"q8",l:{pl:"Czy zdarzały się błędy lub niezgodności wykryte późno?",en:"Have issues/non-conformities been found late?",fr:"Des problèmes/non-conformités ont-ils été détectés tardivement ?",de:"Wurden Probleme/Nichtkonformitäten spät entdeckt?"}},
+ {s:"C",t:"likert",id:"q9",l:{pl:"Automatyczne wygenerowanie kompletnego modelu BIM/IFC z konfiguracji",en:"Automatic generation of a complete BIM/IFC model from the configuration",fr:"Génération automatique d'un modèle BIM/IFC complet à partir de la configuration",de:"Automatische Erzeugung eines vollständigen BIM/IFC-Modells aus der Konfiguration"}},
+ {s:"C",t:"likert",id:"q10",l:{pl:"Automatyczne sprawdzenie zgodności z normami",en:"Automatic checking of compliance with standards",fr:"Vérification automatique de la conformité aux normes",de:"Automatische Prüfung der Normkonformität"}},
+ {s:"C",t:"likert",id:"q11",l:{pl:"Przewidywanie parametrów (akustyka, CO2, termika) bez prototypu",en:"Predicting performance (acoustics, CO2, thermal) without a prototype",fr:"Prédiction des performances (acoustique, CO2, thermique) sans prototype",de:"Prognose der Leistung (Akustik, CO2, thermisch) ohne Prototyp"}},
+ {s:"C",t:"likert",id:"q12",l:{pl:"Wsparcie asystenta AI przy konfiguracji",en:"AI assistant support during configuration",fr:"Assistance d'un agent IA pendant la configuration",de:"Unterstützung durch einen KI-Assistenten bei der Konfiguration"}},
+ {s:"C",t:"likert",id:"q13",l:{pl:"Obsługa rekonfiguracji i ponownego użycia modułów",en:"Handling reconfiguration and reuse of modules",fr:"Gestion de la reconfiguration et du réemploi des modules",de:"Handhabung von Rekonfiguration und Wiederverwendung von Modulen"}},
+ {s:"D",t:"likert",id:"q14",l:{pl:"Jak ważne jest zaufanie do automatycznego wyniku na równi z oceną eksperta?",en:"How important is trusting the automated result as much as an expert's?",fr:"Quelle importance de faire confiance au résultat automatique autant qu'à un expert ?",de:"Wie wichtig ist Vertrauen in das automatische Ergebnis wie in einen Experten?"}},
+ {s:"D",t:"checks",o:"trust",id:"q15",l:{pl:"Czego potrzebujesz, by zaufać takiemu wynikowi? (wiele)",en:"What do you need to trust such a result? (multiple)",fr:"De quoi avez-vous besoin pour faire confiance à un tel résultat ? (plusieurs)",de:"Was brauchen Sie, um einem solchen Ergebnis zu vertrauen? (mehrere)"}},
+ {s:"E",t:"radio",o:"yn",id:"q16",l:{pl:"Czy potrzebujesz sprawdzania zgodności z normami różnych krajów?",en:"Do you need compliance checking against standards of different countries?",fr:"Avez-vous besoin de vérifier la conformité aux normes de différents pays ?",de:"Benötigen Sie eine Konformitätsprüfung gegen Normen verschiedener Länder?"}},
+ {s:"E",t:"text",id:"q16b",l:{pl:"Jeśli tak — które kraje/normy?",en:"If yes — which countries/standards?",fr:"Si oui — quels pays/normes ?",de:"Falls ja — welche Länder/Normen?"}},
+ {s:"F",t:"likert",id:"q17",l:{pl:"Jak ważne są dane o śladzie CO2 i ponowne użycie modułów?",en:"How important are CO2 footprint data and module reuse?",fr:"Quelle importance ont les données d'empreinte CO2 et le réemploi des modules ?",de:"Wie wichtig sind CO2-Daten und die Wiederverwendung von Modulen?"}},
+ {s:"G",t:"radio",o:"ynm",id:"q18",l:{pl:"Czy byłbyś zainteresowany korzystaniem z takiego rozwiązania?",en:"Would you be interested in using such a solution?",fr:"Seriez-vous intéressé par l'utilisation d'une telle solution ?",de:"Hätten Sie Interesse, eine solche Lösung zu nutzen?"}},
+ {s:"G",t:"likert",id:"q19",l:{pl:"Czy taki produkt wpłynąłby na Twoją decyzję zakupową / współpracę z MUTE?",en:"Would such a product influence your purchase decision / cooperation with MUTE?",fr:"Un tel produit influencerait-il votre décision d'achat / coopération avec MUTE ?",de:"Würde ein solches Produkt Ihre Kaufentscheidung / Zusammenarbeit mit MUTE beeinflussen?"}},
+ {s:"G",t:"checks",o:"pay",id:"q20",l:{pl:"Za co byłbyś skłonny zapłacić? (wiele)",en:"What would you be willing to pay for? (multiple)",fr:"Pour quoi seriez-vous prêt à payer ? (plusieurs)",de:"Wofür wären Sie bereit zu zahlen? (mehrere)"}},
+ {s:"G",t:"radio",o:"ynm",id:"q21",l:{pl:"Czy rozważyłbyś dodatkowe zaangażowanie (pilotaż, współpraca, współfinansowanie, list intencyjny), gdyby takie rozwiązanie powstawało?",en:"Would you consider additional engagement (pilot, cooperation, co-financing, letter of intent) if such a solution were being developed?",fr:"Envisageriez-vous un engagement supplémentaire (pilote, coopération, cofinancement, lettre d'intention) si une telle solution était développée ?",de:"Würden Sie ein zusätzliches Engagement (Pilot, Zusammenarbeit, Kofinanzierung, Absichtserklärung) erwägen, falls eine solche Lösung entwickelt würde?"}},
+ {s:"H",t:"textarea",id:"q23",l:{pl:"Czego brakuje Ci dziś najbardziej?",en:"What do you miss most today?",fr:"Que vous manque-t-il le plus aujourd'hui ?",de:"Was fehlt Ihnen heute am meisten?"}},
+ {s:"H",t:"textarea",id:"q24",l:{pl:"Dodatkowe uwagi",en:"Additional comments",fr:"Commentaires supplémentaires",de:"Weitere Anmerkungen"}},
+ {s:"H",t:"text",id:"contact",l:{pl:"Kontakt (jeśli chcesz, żebyśmy wrócili z pilotażem/demem)",en:"Contact (if you'd like us to follow up with a pilot/demo)",fr:"Contact (si vous souhaitez un suivi pilote/démo)",de:"Kontakt (falls Sie ein Pilot/Demo wünschen)"}}
+];
+let L="pl";
+function setL(l){L=l;document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));render();}
+function render(){
+ document.documentElement.lang=L;
+ document.getElementById('hkick').textContent=T.kick[L];
+ document.getElementById('htitle').textContent=T.title[L];
+ document.getElementById('hlead').textContent=T.lead[L];
+ document.getElementById('hintro').textContent=T.intro[L];
+ document.getElementById('chip1').textContent='⏱ '+T.chipTime[L];
+ document.getElementById('chip2').textContent='🔒 '+T.chipConf[L];
+ document.getElementById('chip3').textContent='★ '+T.chipEarly[L];
+ document.getElementById('hmeta').textContent=T.meta[L];
+ document.getElementById('btnSend').textContent=T.send[L];
+ document.getElementById('btnDl').textContent=T.dl[L];
+ document.getElementById('fprivacy').textContent=T.privacy[L];
+ const f=document.getElementById('f');let html='';let lastS='';
+ Q.forEach((q,i)=>{
+  if(q.s!==lastS){html+=`<div class="sec">${T['sec'+q.s][L]}</div>`;lastS=q.s;}
+  html+=`<div class="card"><div class="q"><span class="n">${i+1}.</span> ${q.l[L]}</div>`;
+  if(q.t==='text')html+=`<input type="text" name="${q.id}">`;
+  else if(q.t==='textarea')html+=`<textarea name="${q.id}"></textarea>`;
+  else if(q.t==='likert'){html+=`<div class="lk">`+[1,2,3,4,5].map(n=>`<label><input type="radio" name="${q.id}" value="${n}"><span>${n}</span></label>`).join('')+`</div><div class="lkends"><span>1 · ${T.lkLow[L]}</span><span>5 · ${T.lkHigh[L]}</span></div>`;}
+  else if(q.t==='radio')html+=`<div class="opts">`+O[q.o][L].map(v=>`<label class="opt"><input type="radio" name="${q.id}" value="${v}">${v}</label>`).join('')+`</div>`;
+  else if(q.t==='checks')html+=`<div class="opts">`+O[q.o][L].map(v=>`<label class="opt"><input type="checkbox" name="${q.id}" value="${v}">${v}</label>`).join('')+`</div>`;
+  html+=`</div>`;
+ });
+ f.innerHTML=html;
+}
+function collect(){
+ const f=document.getElementById('f');const d={_language:L,_time:new Date().toISOString()};
+ Q.forEach(q=>{
+  if(q.t==='checks'){const v=[...f.querySelectorAll(`[name="${q.id}"]:checked`)].map(x=>x.value);if(v.length)d[q.id]=v.join('; ');}
+  else{const el=f.querySelector(`[name="${q.id}"]:checked`)||f.querySelector(`[name="${q.id}"]`);if(el&&el.value)d[q.id]=el.value;}
+ });
+ return d;
+}
+function buildHtml(data){
+ let rows='';
+ Q.forEach(q=>{ if(data[q.id]!==undefined&&data[q.id]!=='') rows+=`<tr><td style="padding:5px 10px;border-bottom:1px solid #eee;font-weight:600;vertical-align:top">${q.l[data._language||'pl']}</td><td style="padding:5px 10px;border-bottom:1px solid #eee">${String(data[q.id]).replace(/&/g,'&amp;').replace(/</g,'&lt;')}</td></tr>`; });
+ return `<h2 style="color:#2f4a6b;font-family:Arial">Ankieta MUTE — nowa odpowiedź</h2><p style="font-family:Arial;color:#666">Język: ${data._language} · ${data._time}</p><table style="border-collapse:collapse;font-family:Arial;font-size:14px">${rows}</table>`;
+}
+async function submitForm(e){
+ e.preventDefault();const msg=document.getElementById('msg');const data=collect();
+ const emailOk=s=>s&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+ const body={to:RECIPIENT,subject:'Ankieta MUTE — nowa odpowiedź ('+(data._language||'')+')',html:buildHtml(data)};
+ if(emailOk(data.contact)) body.replyTo=data.contact;
+ try{
+  const r=await fetch(BACKEND_URL+'/api/send-mail',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(r.ok){msg.innerHTML=`<span class="ok">${T.okmsg[L]}</span>`;document.getElementById('f').reset();return false;}
+  throw new Error('http '+r.status);
+ }catch(err){downloadJSON();msg.innerHTML=`<span class="err">${T.dlmsg[L]}</span>`;return false;}
+}
+function downloadJSON(){
+ const data=collect();const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='MUTE_ankieta_'+(data.q2||'odpowiedz')+'_'+Date.now()+'.json';a.click();
+}
+render();
+</script>
+</body>
+</html>
